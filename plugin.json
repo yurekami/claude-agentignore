@@ -1,0 +1,5 @@
+{
+  "name": "agentignore",
+  "description": "Universal .agentignore enforcement — three-tier file access control (ignore/ban/exclude) with hardcoded security defaults",
+  "version": "0.1.0"
+}

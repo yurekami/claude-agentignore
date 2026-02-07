@@ -1,0 +1,136 @@
+# ============================================================================
+# .agentignore — AI Agent File Access Rules
+# ============================================================================
+#
+# This file controls which files AI coding agents can access.
+# Syntax follows .gitignore patterns with two additional tier prefixes:
+#
+#   PATTERN          → ignore tier (soft block: read blocked, write allowed)
+#   @ban PATTERN     → ban tier (hard block: read AND write blocked, visible)
+#   @exclude PATTERN → exclude tier (hard block: completely invisible to agent)
+#   !PATTERN         → negation (un-ignore within the same tier)
+#
+# Patterns use gitignore glob syntax (*, **, ?, [abc], etc.)
+# Lines starting with # are comments. Blank lines are ignored.
+#
+# Hierarchy (highest → lowest precedence):
+#   1. Hardcoded defaults (*.pem, *.key, .ssh/ — always active)
+#   2. Global ~/.agentignore
+#   3. Repo root .agentignore (this file)
+#   4. Subdirectory .agentignore files
+#   5. .claudeignore fallback (if no .agentignore exists)
+#
+# Security: @ban and @exclude patterns are additive-only across levels.
+# A subdirectory .agentignore CANNOT un-ban a pattern from a parent level.
+# ============================================================================
+
+
+# ----------------------------------------------------------------------------
+# SECURITY — Ban sensitive files (@ban = hard block, visible path)
+# ----------------------------------------------------------------------------
+
+# Environment and secrets
+@ban .env
+@ban .env.*
+@ban .env.local
+@ban .env.production
+
+# Credentials and tokens
+@ban **/credentials.json
+@ban **/service-account*.json
+@ban **/*secret*
+@ban **/*token*
+@ban **/auth.json
+
+# Cloud provider configs with secrets
+@ban .aws/credentials
+@ban .azure/credentials
+@ban .gcloud/credentials.db
+
+
+# ----------------------------------------------------------------------------
+# PRIVACY — Exclude private directories (@exclude = invisible to agent)
+# ----------------------------------------------------------------------------
+
+# SSH and GPG are hardcoded defaults, but listed here for documentation
+# @exclude .ssh/
+# @exclude .gnupg/
+
+# Personal directories
+@exclude diary/
+@exclude journal/
+@exclude personal/
+@exclude private/
+
+
+# ----------------------------------------------------------------------------
+# NOISE REDUCTION — Ignore noisy/large files (soft block)
+# ----------------------------------------------------------------------------
+
+# Lock files (large, not useful for AI context)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+Cargo.lock
+poetry.lock
+Gemfile.lock
+composer.lock
+
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+target/
+
+# Dependencies
+node_modules/
+vendor/
+.venv/
+__pycache__/
+*.pyc
+
+# IDE and editor files
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Binary and media files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.mp3
+*.mp4
+*.webm
+*.zip
+*.tar.gz
+*.rar
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+*.log
+logs/
+
+
+# ----------------------------------------------------------------------------
+# ALLOW OVERRIDES — Un-ignore specific files with !
+# ----------------------------------------------------------------------------
+
+# Example: Allow reading the main config even though *.json lock files are ignored
+# !tsconfig.json
+# !package.json

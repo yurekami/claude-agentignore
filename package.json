@@ -1,0 +1,43 @@
+{
+  "name": "claude-agentignore",
+  "version": "0.1.0",
+  "description": "Universal .agentignore enforcement for Claude Code — three-tier file access control (ignore/ban/exclude) with hardcoded security defaults",
+  "type": "module",
+  "main": "dist/hook.js",
+  "bin": {
+    "agentignore": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "agentignore",
+    "ai-safety",
+    "file-access-control",
+    "hooks"
+  ],
+  "author": "yurekami",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yurekami/claude-agentignore.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ignore": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
